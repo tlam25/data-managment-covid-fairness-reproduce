@@ -1,0 +1,13 @@
+group,paper_n,paper_mean,paper_sd
+dentistry,3,13.67,3.51
+immunology,151,10.40,5.14
+biochemistry,811,10.28,4.89
+nursing,11,10.27,5.17
+multidisciplinary,1527,9.91,4.95
+pharmacology,35,9.40,5.47
+health,580,9.10,5.05
+medicine,492,9.00,4.88
+psychology,368,8.45,2.98
+neuroscience,63,8.16,3.73
+other,1659,8.85,4.97
+p_value,,<0.001,

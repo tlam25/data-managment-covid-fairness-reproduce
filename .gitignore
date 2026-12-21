@@ -1,0 +1,9 @@
+# môi trường cài đặt cục bộ (tạo lại bằng setup/)
+.Rlib/
+.envs/
+.tools/
+# dữ liệu trung gian lớn (tạo lại bằng các stage 1–6)
+cache/
+logs/*.pid
+.Rhistory
+.DS_Store

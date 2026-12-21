@@ -1,0 +1,15 @@
+diff --git a/fuji_server/controllers/fair_check.py b/fuji_server/controllers/fair_check.py
+index ed11d0f..121919d 100644
+--- a/fuji_server/controllers/fair_check.py
++++ b/fuji_server/controllers/fair_check.py
+@@ -46,8 +46,8 @@ from tldextract import extract
+ 
+ from fuji_server.evaluators.fair_evaluator_license import FAIREvaluatorLicense
+ from fuji_server.evaluators.fair_evaluator_data_access_level import FAIREvaluatorDataAccessLevel
+-from fuji_server.evaluators.fair_evaluator_persistent_identifier_metadata import FAIREvaluatorPersistentIdentifier
+-from fuji_server.evaluators.fair_evaluator_unique_identifier_metadata import FAIREvaluatorUniqueIdentifier
++from fuji_server.evaluators.fair_evaluator_persistent_identifier import FAIREvaluatorPersistentIdentifier
++from fuji_server.evaluators.fair_evaluator_unique_identifier import FAIREvaluatorUniqueIdentifier
+ from fuji_server.evaluators.fair_evaluator_minimal_metadata import FAIREvaluatorCoreMetadata
+ from fuji_server.evaluators.fair_evaluator_content_included import FAIREvaluatorContentIncluded
+ from fuji_server.evaluators.fair_evaluator_related_resources import FAIREvaluatorRelatedResources
