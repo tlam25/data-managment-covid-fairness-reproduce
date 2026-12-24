@@ -1,0 +1,19 @@
+"key","value","label"
+"n_total",6180,
+"year_2020",746,
+"year_2021",2394,
+"year_2022",2466,
+"year_2023",574,
+"type_research",5580,
+"type_review",182,
+"type_observational",121,
+"type_rct",107,
+"type_letter",64,
+"n_journals",1067,
+"top_journal_1",816,"PLoS One"
+"top_journal_2",327,"Sci Rep"
+"top_journal_3",209,"Nat Commun"
+"top_journal_4",162,"Int J Environ Res Public Health"
+"top_journal_5",130,"Proc Natl Acad Sci U S A"
+"fair_eq_1",480,
+"n_analysed",5700,

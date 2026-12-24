@@ -1,0 +1,757 @@
+{
+  "metric_specification": "https://doi.org/10.5281/zenodo.4081213",
+  "metric_version": "metrics_v0.5.yaml",
+  "request": {
+    "auth_token": null,
+    "auth_token_type": null,
+    "metadata_service_endpoint": null,
+    "metadata_service_type": null,
+    "oaipmh_endpoint": null,
+    "object_identifier": "https://github.com/jurader/covid19_xp",
+    "test_debug": false,
+    "use_datacite": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "maturity": 3,
+      "metric_identifier": "FsF-F1-01D",
+      "metric_name": "Data is assigned a globally unique identifier.",
+      "metric_tests": {
+        "FsF-F1-01D-1": {
+          "metric_test_maturity": 3,
+          "metric_test_name": "Identifier is resolvable and follows a defined unique identifier syntax (IRI, URL)",
+          "metric_test_score": 1,
+          "metric_test_status": "pass"
+        },
+        "FsF-F1-01D-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Identifier is not resolvable but follows an UUID or HASH type syntax",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "guid": "https://github.com/jurader/covid19_xp",
+        "guid_scheme": "url"
+      },
+      "score": {
+        "earned": 1,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "pass"
+    },
+    {
+      "id": 2,
+      "maturity": 0,
+      "metric_identifier": "FsF-F1-02D",
+      "metric_name": "Data is assigned a persistent identifier.",
+      "metric_tests": {
+        "FsF-F1-02D-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Identifier follows a defined persistent identifier syntax",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-F1-02D-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Persistent identifier is resolvable",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "pid": null,
+        "pid_scheme": null,
+        "resolvable_status": false,
+        "resolved_url": null
+      },
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 3,
+      "maturity": 1,
+      "metric_identifier": "FsF-F2-01M",
+      "metric_name": "Metadata includes descriptive core elements (creator, title, data identifier, publisher, publication date, summary and keywords) to support data findability.",
+      "metric_tests": {
+        "FsF-F2-01M-1": {
+          "metric_test_maturity": 1,
+          "metric_test_name": "Metadata has been made available via common web methods",
+          "metric_test_score": 0.5,
+          "metric_test_status": "pass"
+        },
+        "FsF-F2-01M-1a": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata is embedded in the landing page XHTML/HTML code",
+          "metric_test_score": 0,
+          "metric_test_status": "pass"
+        },
+        "FsF-F2-01M-1b": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata is accessible through content negotiation",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-F2-01M-1c": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata is accessible via typed links",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-F2-01M-1d": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata is accessible via signposting links",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-F2-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Core data citation metadata is available",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-F2-01M-3": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Core descriptive metadata is available",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "core_metadata_found": {
+          "object_identifier": "https://github.com/jurader/covid19_xp",
+          "object_type": "http://schema.org/SoftwareSourceCode",
+          "publisher": "GitHub",
+          "summary": "Deep learning model for classification between COVID-19 pneumonia, non-COVID-19 pneumonia,  and the healthy on chest X-ray image: - jurader/covid19_xp",
+          "title": "covid19_xp"
+        },
+        "core_metadata_source": [
+          [
+            "Embedded Microdata",
+            "embedded"
+          ],
+          [
+            "Embedded DublinCore",
+            "embedded"
+          ],
+          [
+            "Embedded OpenGraph",
+            "embedded"
+          ]
+        ],
+        "core_metadata_status": "some metadata"
+      },
+      "score": {
+        "earned": 0.5,
+        "total": 2
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "pass"
+    },
+    {
+      "id": 4,
+      "maturity": 0,
+      "metric_identifier": "FsF-F3-01M",
+      "metric_name": "Metadata includes the identifier of the data it describes.",
+      "metric_tests": {
+        "FsF-F3-01M-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata contains data content related information (file name, size, type)",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-F3-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata contains a PID or URL which indicates the location of the downloadable data content",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "object_content_identifier_included": []
+      },
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 5,
+      "maturity": 3,
+      "metric_identifier": "FsF-F4-01M",
+      "metric_name": "Metadata is offered in such a way that it can be retrieved programmatically.",
+      "metric_tests": {
+        "FsF-F4-01M-1": {
+          "metric_test_maturity": 3,
+          "metric_test_name": "Metadata is given in a way major search engines can ingest it for their catalogues (JSON-LD, Dublin Core, RDFa)",
+          "metric_test_score": 1,
+          "metric_test_status": "pass"
+        },
+        "FsF-F4-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata is registered in major research data registries (DataCite)",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "search_mechanisms": [
+          {
+            "mechanism": "structured data",
+            "mechanism_info": [
+              "Embedded DublinCore"
+            ]
+          }
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "total": 2
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "pass"
+    },
+    {
+      "id": 6,
+      "maturity": 0,
+      "metric_identifier": "FsF-A1-01M",
+      "metric_name": "Metadata contains access level and access conditions of the data.",
+      "metric_tests": {
+        "FsF-A1-01M-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Information about access restrictions or rights can be identified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-A1-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Data access information is machine readable",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-A1-01M-3": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Data access information is indicated by (not machine readable) standard terms",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "access_details": {},
+        "access_level": null
+      },
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 10,
+      "maturity": 0,
+      "metric_identifier": "FsF-I1-01M",
+      "metric_name": "Metadata is represented using a formal knowledge representation language.",
+      "metric_tests": {
+        "FsF-I1-01M-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Parsable, structured metadata (JSON-LD, RDFa) is embedded in the landing page XHTML/HTML code",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-I1-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Parsable, graph data (RDF, JSON-LD) is accessible through content negotiation, typed links or sparql endpoint",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": [],
+      "score": {
+        "earned": 0,
+        "total": 2
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 11,
+      "maturity": 0,
+      "metric_identifier": "FsF-I2-01M",
+      "metric_name": "Metadata uses semantic resources",
+      "metric_tests": {
+        "FsF-I2-01M-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Vocabulary namespace URIs can be identified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-I2-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Namespaces of known semantic resources can be identified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": [],
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 12,
+      "maturity": 0,
+      "metric_identifier": "FsF-I3-01M",
+      "metric_name": "Metadata includes links between the data and its related entities.",
+      "metric_tests": {
+        "FsF-I3-01M-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Related resources are explicitly mentioned in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-I3-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Related resources are indicated by machine readable links or identifiers",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {},
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 13,
+      "maturity": 1,
+      "metric_identifier": "FsF-R1-01MD",
+      "metric_name": "Metadata specifies the content of the data.",
+      "metric_tests": {
+        "FsF-R1-01MD-1": {
+          "metric_test_maturity": 1,
+          "metric_test_name": "Minimal information about available data content is given in metadata",
+          "metric_test_score": 1,
+          "metric_test_status": "pass"
+        },
+        "FsF-R1-01MD-1a": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Resource type (e.g. dataset) is given in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "pass"
+        },
+        "FsF-R1-01MD-1b": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Information about data content (e.g. links) is given in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1-01MD-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Verifiable data descriptors (file info, measured variables or observation types) are specified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1-01MD-2a": {
+          "metric_test_maturity": null,
+          "metric_test_name": "File size and type information are specified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1-01MD-2b": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Measured variables or observation types are specified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1-01MD-3": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Data content matches file type and size specified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1-01MD-4": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Data content matches measured variables or observation types specified in metadata",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "data_content_descriptor": [],
+        "object_type": "softwaresourcecode"
+      },
+      "score": {
+        "earned": 1,
+        "total": 4
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 14,
+      "maturity": 0,
+      "metric_identifier": "FsF-R1.1-01M",
+      "metric_name": "Metadata includes license information under which data can be reused.",
+      "metric_tests": {
+        "FsF-R1.1-01M-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Licence information is given in an appropriate metadata element",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1.1-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Recognized licence is valid and registered at SPDX",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": [],
+      "score": {
+        "earned": 0,
+        "total": 2
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 15,
+      "maturity": 2,
+      "metric_identifier": "FsF-R1.2-01M",
+      "metric_name": "Metadata includes provenance information about data creation or generation.",
+      "metric_tests": {
+        "FsF-R1.2-01M-1": {
+          "metric_test_maturity": 2,
+          "metric_test_name": "Metadata contains elements which hold provenance information and can be mapped to PROV",
+          "metric_test_score": 1,
+          "metric_test_status": "pass"
+        },
+        "FsF-R1.2-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata contains provenance information using formal provenance ontologies (PROV-O)",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "provenance_metadata_included": {
+          "is_available": true,
+          "provenance_metadata": [
+            {
+              "metadata_element": "publisher",
+              "metadata_value": "GitHub",
+              "prov_o_mapping": "prov:wasAttributedTo"
+            }
+          ]
+        },
+        "structured_provenance_available": {
+          "is_available": false,
+          "provenance_metadata": []
+        }
+      },
+      "score": {
+        "earned": 1,
+        "total": 2
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "pass"
+    },
+    {
+      "id": 16,
+      "maturity": 3,
+      "metric_identifier": "FsF-R1.3-01M",
+      "metric_name": "Metadata follows a standard recommended by the target research community of the data.",
+      "metric_tests": {
+        "FsF-R1.3-01M-1": {
+          "metric_test_maturity": 3,
+          "metric_test_name": "Community specific metadata standard is detected using namespaces or schemas found in provided metadata or metadata services outputs",
+          "metric_test_score": 1,
+          "metric_test_status": "pass"
+        },
+        "FsF-R1.3-01M-2": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Community specific metadata standard is listed in the re3data record of the responsible repository",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1.3-01M-3": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Multidisciplinary but community endorsed metadata (RDA Metadata Standards Catalog) standard is listed in the re3data record or detected by namespace",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": [
+        {
+          "metadata_standard": "Dublin Core",
+          "subject_areas": [
+            "sciences"
+          ],
+          "urls": [
+            "http://purl.org/dc/elements/1.1/"
+          ]
+        }
+      ],
+      "score": {
+        "earned": 1,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "pass"
+    },
+    {
+      "id": 17,
+      "maturity": 0,
+      "metric_identifier": "FsF-R1.3-02D",
+      "metric_name": "Data is available in a file format recommended by the target research community.",
+      "metric_tests": {
+        "FsF-R1.3-02D-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "The format of a data file given in the metadata is listed in the long term file formats, open file formats or scientific file formats controlled list",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1.3-02D-1a": {
+          "metric_test_maturity": null,
+          "metric_test_name": "The format of the data file is an open format",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1.3-02D-1b": {
+          "metric_test_maturity": null,
+          "metric_test_name": "The format of the data file is a long term format",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        },
+        "FsF-R1.3-02D-1c": {
+          "metric_test_maturity": null,
+          "metric_test_name": "The format of the data file is a scientific format",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": [],
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 8,
+      "maturity": 0,
+      "metric_identifier": "FsF-A1-03D",
+      "metric_name": "Data is accessible through a standardized communication protocol.",
+      "metric_tests": {
+        "FsF-A1-03D-1": {
+          "metric_test_maturity": null,
+          "metric_test_name": "Metadata includes a resolvable link to data based on standardized web communication protocols.",
+          "metric_test_score": 0,
+          "metric_test_status": "fail"
+        }
+      },
+      "output": {
+        "standard_data_protocol": null
+      },
+      "score": {
+        "earned": 0,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "fail"
+    },
+    {
+      "id": 7,
+      "maturity": 3,
+      "metric_identifier": "FsF-A1-02M",
+      "metric_name": "Metadata is accessible through a standardized communication protocol.",
+      "metric_tests": {
+        "FsF-A1-02M-1": {
+          "metric_test_maturity": 3,
+          "metric_test_name": "Landing page link is based on standardized web communication protocols.",
+          "metric_test_score": 1,
+          "metric_test_status": "pass"
+        }
+      },
+      "output": {
+        "standard_metadata_protocol": {
+          "https": "Hyper Text Transfer Protocol Secure"
+        }
+      },
+      "score": {
+        "earned": 1,
+        "total": 1
+      },
+      "test_debug": [
+        "INFO: Debugging disabled"
+      ],
+      "test_status": "pass"
+    }
+  ],
+  "software_version": "2.2.7",
+  "summary": {
+    "maturity": {
+      "A": 1,
+      "A1": 1,
+      "F": 1,
+      "F1": 2,
+      "F2": 1,
+      "F3": 0,
+      "F4": 3,
+      "FAIR": 1.0,
+      "I": 0,
+      "I1": 0,
+      "I2": 0,
+      "I3": 0,
+      "R": 1,
+      "R1": 1,
+      "R1.1": 0,
+      "R1.2": 2,
+      "R1.3": 2
+    },
+    "score_earned": {
+      "A": 1.0,
+      "A1": 1.0,
+      "F": 2.5,
+      "F1": 1.0,
+      "F2": 0.5,
+      "F3": 0.0,
+      "F4": 1.0,
+      "FAIR": 6.5,
+      "I": 0.0,
+      "I1": 0.0,
+      "I2": 0.0,
+      "I3": 0.0,
+      "R": 3.0,
+      "R1": 1.0,
+      "R1.1": 0.0,
+      "R1.2": 1.0,
+      "R1.3": 1.0
+    },
+    "score_percent": {
+      "A": 33.33,
+      "A1": 33.33,
+      "F": 35.71,
+      "F1": 50.0,
+      "F2": 25.0,
+      "F3": 0.0,
+      "F4": 50.0,
+      "FAIR": 27.08,
+      "I": 0.0,
+      "I1": 0.0,
+      "I2": 0.0,
+      "I3": 0.0,
+      "R": 30.0,
+      "R1": 25.0,
+      "R1.1": 0.0,
+      "R1.2": 50.0,
+      "R1.3": 50.0
+    },
+    "score_total": {
+      "A": 3,
+      "A1": 3,
+      "F": 7,
+      "F1": 2,
+      "F2": 2,
+      "F3": 1,
+      "F4": 2,
+      "FAIR": 24.0,
+      "I": 4,
+      "I1": 2,
+      "I2": 1,
+      "I3": 1,
+      "R": 10,
+      "R1": 4,
+      "R1.1": 2,
+      "R1.2": 2,
+      "R1.3": 2
+    },
+    "status_passed": {
+      "A": 1,
+      "A1": 1,
+      "F": 3,
+      "F1": 1,
+      "F2": 1,
+      "F3": 0,
+      "F4": 1,
+      "FAIR": 6,
+      "I": 0,
+      "I1": 0,
+      "I2": 0,
+      "I3": 0,
+      "R": 2,
+      "R1": 0,
+      "R1.1": 0,
+      "R1.2": 1,
+      "R1.3": 1
+    },
+    "status_total": {
+      "A": 3,
+      "A1": 3,
+      "F": 5,
+      "F1": 2,
+      "F2": 1,
+      "F3": 1,
+      "F4": 1,
+      "FAIR": 16,
+      "I": 3,
+      "I1": 1,
+      "I2": 1,
+      "I3": 1,
+      "R": 5,
+      "R1": 1,
+      "R1.1": 1,
+      "R1.2": 1,
+      "R1.3": 2
+    }
+  },
+  "test_id": "57a2004e556430b20499f98c5c9b03e71a9272bf",
+  "timestamp": "2026-12-18T20:09:23Z",
+  "total_metrics": 16
+}

@@ -1,0 +1,2 @@
+"set","n_articles","n_with_xml","n_with_candidates","median_candidates","n_found_strict","recall_strict_pct","n_found_record_id","recall_record_id_pct"
+"included",6180,5908,5908,3,5197,88,5730,97

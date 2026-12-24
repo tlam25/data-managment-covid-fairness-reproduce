@@ -1,0 +1,24 @@
+"repository","outcome","n","pct"
+"dataverse","trang chặn bot (challenge)",37,92.5
+"dataverse","không còn tồn tại (404/410)",2,5
+"dataverse","2xx, KHÔNG có metadata nhúng",1,2.5
+"dataversenl","2xx, có metadata nhúng",1,50
+"dataversenl","không còn tồn tại (404/410)",1,50
+"dryad","trang chặn bot (challenge)",34,85
+"dryad","không còn tồn tại (404/410)",5,12.5
+"dryad","lỗi kết nối/timeout",1,2.5
+"figshare","trang chặn bot (challenge)",40,100
+"gigadb","2xx, KHÔNG có metadata nhúng",7,100
+"github","2xx, KHÔNG có metadata nhúng",38,95
+"github","không còn tồn tại (404/410)",2,5
+"mendeley","2xx, có metadata nhúng",39,97.5
+"mendeley","không còn tồn tại (404/410)",1,2.5
+"osf","2xx, KHÔNG có metadata nhúng",39,97.5
+"osf","lỗi kết nối/timeout",1,2.5
+"other","trang chặn bot (challenge)",15,41.7
+"other","2xx, có metadata nhúng",13,36.1
+"other","2xx, KHÔNG có metadata nhúng",5,13.9
+"other","lỗi kết nối/timeout",2,5.6
+"other","không còn tồn tại (404/410)",1,2.8
+"zenodo","2xx, có metadata nhúng",38,95
+"zenodo","không còn tồn tại (404/410)",2,5

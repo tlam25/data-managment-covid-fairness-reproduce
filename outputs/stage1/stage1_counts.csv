@@ -1,0 +1,6 @@
+"metric","reproduced","note"
+"LitCovid COVID-19 PMIDs (export 2023-04-15)",345332,"đọc file gốc như code tác giả"
+"OA, PubMed-indexed COVID-19 records on EPMC (EPMC hôm nay)",237009,"chế độ pmid_batches; truy vấn ngày 2026-12-18"
+"  ... trong đó firstPublicationDate <= 2023-04-15",236805,""
+"  ... trong đó có PMCID (tải được full-text XML)",236838,""
+"6.180 bài của paper vẫn nằm trong tập OA hôm nay",5907,"kiểm tra độ ổn định của tập mẫu"
