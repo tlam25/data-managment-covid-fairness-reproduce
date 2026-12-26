@@ -212,6 +212,102 @@ s6m <- rd(OUT_DIR, "stage6b", "url_metadata_by_repository.csv")
 cov_txt <- if (file.exists(file.path(OUT_DIR, "fuji_rerun", "coverage.txt")))
   readLines(file.path(OUT_DIR, "fuji_rerun", "coverage.txt")) else character()
 
+
+# ---------------------------------------------------------------------------------
+# 0. Các nhận định chính của bài báo (Abstract/Results/Discussion): còn đúng không?
+# ---------------------------------------------------------------------------------
+LBL <- c(review = "Review", other_research = "Research article", observational = "Observational",
+         rct = "RCT", letters = "Letter", dentistry = "Dentistry", neuroscience = "Neuroscience",
+         dataverse = "Harvard Dataverse", github = "GitHub", zenodo = "Zenodo", figshare = "figshare",
+         mendeley = "Mendeley Data", dryad = "Dryad", osf = "OSF", gigadb = "GigaDB",
+         dataversenl = "DataverseNL", immunology = "Immunology", biochemistry = "Biochemistry",
+         nursing = "Nursing", multidisciplinary = "Multidisciplinary", pharmacology = "Pharmacology",
+         health = "Health", medicine = "Medicine", psychology = "Psychology", repository = "repository", journal_area = "lĩnh vực tạp chí",
+         article_type = "loại bài báo")
+lbl <- function(x) ifelse(x %in% names(LBL), LBL[x], x)
+grp_ext <- function(tag, file, which, exclude = c("p_value", "other")) {
+  d <- oc(tag, file); if (is.null(d)) return(NA_character_)
+  d <- d[!d$group %in% exclude, ]
+  pick <- function(d) { i <- if (which == "max") which.max(d$mean) else which.min(d$mean)
+                        sprintf("%s (%.2f; n = %s)", lbl(d$group[i]), d$mean[i], fmt_n(d$n[i])) }
+  out <- pick(d)
+  # nhóm cực trị chỉ có vài bài -> ghi thêm kết quả khi bỏ nhóm n < 5
+  i <- if (which == "max") which.max(d$mean) else which.min(d$mean)
+  if (d$n[i] < 5 && any(d$n >= 5)) out <- paste0(out, "; bỏ nhóm n < 5: ", pick(d[d$n >= 5, ]))
+  out
+}
+grp_p <- function(tag, file) {
+  d <- oc(tag, file); if (is.null(d)) return(NA_character_)
+  p <- d$mean[d$group == "p_value"]; if (p < 0.001) "p < 0.001" else sprintf("p = %.2f", p)
+}
+r2_top <- function(tag) {
+  d <- oc(tag, "table5_r2.csv"); if (is.null(d)) return(NA_character_)
+  d <- d[d$model != "full", ]; i <- which.max(d$r2)
+  sprintf("%s (R² = %.3f)", lbl(d$model[i]), d$r2[i])
+}
+cov_p <- function(tag) {
+  d <- oc(tag, "table5_r2.csv"); if (is.null(d)) return(NA_character_)
+  sprintf("p nhỏ nhất: SJR %.3f, trích dẫn %.3f", min(d$p_sjr2020), min(d$p_citedByCount))
+}
+comp_rel <- function(tag) {   # mean / điểm tối đa theo bài báo (F 7, A 3, I 4, R 8)
+  d <- oc(tag, "table1_fair_metrics.csv"); if (is.null(d)) return(NA_character_)
+  mx <- c(F = 7, A = 3, I = 4, R = 8); d <- d[d$metric %in% names(mx), ]
+  rel <- setNames(d$mean / mx[d$metric], d$metric)
+  sprintf("cao nhất %s (%.0f%%), thấp nhất %s (%.0f%%)", names(which.max(rel)), 100 * max(rel),
+          names(which.min(rel)), 100 * min(rel))
+}
+trend <- function(tag) {
+  d <- oc(tag, "fig3_yearly_means.csv"); if (is.null(d)) return(NA_character_)
+  d <- d[grepl("^all_rows", d$variant), ]
+  ch <- sapply(c("F", "A", "I", "R"), function(m) d$mean[d$component == m & d$year == 2023] -
+                                                  d$mean[d$component == m & d$year == 2020])
+  paste0("2020→2023: ", paste(sprintf("%s %+.2f", names(ch), ch), collapse = ", "))
+}
+claims <- tibble::tribble(
+  ~id, ~claim, ~paper, ~fun,
+  "C1", "Loại bài có điểm FAIR cao nhất", "Review (9.80; n = 160)", function(t) grp_ext(t, "table2_article_type.csv", "max"),
+  "C2", "Loại bài có điểm FAIR thấp nhất", "Letter (7.83; n = 55)", function(t) grp_ext(t, "table2_article_type.csv", "min"),
+  "C3", "Khác biệt theo loại bài không có ý nghĩa thống kê (Kruskal–Wallis)", "p = 0.15", function(t) grp_p(t, "table2_article_type.csv"),
+  "C4", "Lĩnh vực tạp chí có điểm cao nhất (không tính nhóm 'other')", "Dentistry (13.67; n = 3)", function(t) grp_ext(t, "table3_journal_area.csv", "max"),
+  "C5", "Lĩnh vực tạp chí có điểm thấp nhất", "Neuroscience (8.16; n = 63)", function(t) grp_ext(t, "table3_journal_area.csv", "min"),
+  "C6", "Khác biệt theo lĩnh vực tạp chí có ý nghĩa thống kê", "p < 0.001", function(t) grp_p(t, "table3_journal_area.csv"),
+  "C7", "Repository có điểm cao nhất", "Harvard Dataverse (15.79; n = 244)", function(t) grp_ext(t, "table4_repository.csv", "max"),
+  "C8", "Repository có điểm thấp nhất", "GitHub (4.50; n = 2,152)", function(t) grp_ext(t, "table4_repository.csv", "min"),
+  "C9", "Khác biệt theo repository có ý nghĩa thống kê", "p < 0.001", function(t) grp_p(t, "table4_repository.csv"),
+  "C10", "Yếu tố ảnh hưởng nhất đến điểm FAIR (R² cao nhất)", "repository (R² = 0.809)", function(t) r2_top(t),
+  "C11", "Số trích dẫn và SJR không có ý nghĩa trong mọi mô hình", "mọi p > 0.29", function(t) cov_p(t),
+  "C12", "Thành phần đạt tốt nhất / thiếu hụt nhất (so với điểm tối đa)", "cao nhất F, thấp nhất R", function(t) comp_rel(t),
+  "C13", "Xu hướng theo năm (Fig 3)", "giảm nhẹ ở cả 4 thành phần", function(t) trend(t))
+claims$reproduced <- vapply(claims$fun, function(f) f("original"), "")
+claims$rerun <- if (has_rerun) vapply(claims$fun, function(f) f("fuji_rerun"), "") else NA_character_
+holds <- function(id, v) {
+  if (is.na(v)) return(NA)
+  switch(id,
+    C1 = startsWith(v, "Review"), C2 = startsWith(v, "Letter"),
+    C3 = !grepl("<", v) && as.numeric(sub(",", ".", sub("p = ", "", v))) >= 0.05,
+    C4 = startsWith(v, "Dentistry"), C5 = startsWith(v, "Neuroscience"),
+    C6 = grepl("<", v) || as.numeric(sub("p = ", "", v)) < 0.05,
+    C7 = startsWith(v, "Harvard Dataverse"), C8 = grepl("GitHub", v),
+    C9 = grepl("<", v) || as.numeric(sub("p = ", "", v)) < 0.05,
+    C10 = startsWith(v, "repository"),
+    C11 = all(as.numeric(regmatches(v, gregexpr("[0-9]+\\.[0-9]+", v))[[1]]) > 0.29),
+    C12 = grepl("cao nhất F", v) && grepl("thấp nhất R", v),
+    C13 = { x <- as.numeric(regmatches(v, gregexpr("[-+][0-9.]+", v))[[1]]); all(x < 0) },
+    NA)
+}
+verdict2 <- function(x) ifelse(is.na(x), "", ifelse(x, "✔ giữ nguyên", "✘ thay đổi"))
+claims$match_reproduced <- verdict2(mapply(holds, claims$id, claims$reproduced))
+claims$match_rerun <- verdict2(mapply(holds, claims$id, claims$rerun))
+claims$note <- ""
+claims$note[claims$id == "C4"] <- "Dentistry chỉ có n = 3"
+claims$note[claims$id == "C8"] <- "Chạy lại: tính cả nhóm n = 1 thì DataverseNL thấp nhất; trong các nhóm n ≥ 5, GitHub vẫn thấp nhất"
+claims$note[claims$id == "C11"] <- paste0("Bài báo viết sai: p(SJR) ở mô hình lĩnh vực tạp chí là 0.276 < 0.29, nhưng kết luận 'không có ý nghĩa' (p ≥ 0.05) vẫn đúng ở bản tái lập. ",
+                                          "Chạy lại: SJR có ý nghĩa ở mô hình loại bài (p = 0.012) và mô hình đầy đủ")
+claims$note[claims$id == "C12"] <- "Điểm tối đa dùng theo bài báo (F 7, A 3, I 4, R 8)"
+claims$note[claims$id == "C13"] <- "Chạy lại: mức giảm nhỏ hơn nhiều (≤ 0.1 điểm)"
+claims_out <- claims %>% select(id, claim, paper, reproduced, match_reproduced, rerun, match_rerun, note)
+write.csv(claims_out, file.path(cmp_dir, "comparison_key_findings.csv"), row.names = FALSE)
+
 # ---------------------------------------------------------------------------------
 # COMPARISON.md
 # ---------------------------------------------------------------------------------
@@ -225,6 +321,9 @@ add("# So sánh kết quả: bài báo vs tái lập vs chạy lại", "",
     "- **rerun**: chạy lại các bước thu thập dữ liệu với cùng cấu hình vào 12/2026 (Europe PMC + LitCovid, rtransparent, F-UJI 2.2.7). Đây là kiểm tra *tái lập toàn bộ pipeline*; kết quả chịu ảnh hưởng của việc dữ liệu/website thay đổi sau năm 2023.",
     "- **✔ khớp / ✘ lệch**: so ở đúng độ chính xác mà bài báo in ra.", "")
 
+add("## 0. Các nhận định chính của bài báo", "",
+    "Mỗi dòng là một nhận định trong Abstract/Results/Discussion. `reproduced` = tính lại từ dữ liệu gốc của tác giả; `rerun` = tính từ điểm F-UJI chấm lại năm 2026. Bài báo không phân tích theo trường/đơn vị của tác giả.", "",
+    kable_md(claims_out))
 add("## 1. Luồng chọn mẫu và đặc điểm chung", "")
 fmt_flow <- function(x) ifelse(is.na(x), "—",
   ifelse(x == round(x), formatC(x, format = "d", big.mark = ","), formatC(x, format = "f", digits = 1)))

@@ -26,6 +26,7 @@ if [[ "${1:-all}" == "analysis" ]]; then
   run 05_build_covariates R/05_build_covariates.R
   run 07_analysis         R/07_analysis.R
   run 08_compare          R/08_compare.R
+  run 09_new_insights     R/09_new_insights.R
   exit 0
 fi
 
@@ -61,4 +62,5 @@ run 06b_url_diagnostics R/06b_url_diagnostics.R   # mẫu 40 URL/repository, tu�
 # ---- 7–8. Phân tích + bảng so sánh ---------------------------------------------
 run 07_analysis R/07_analysis.R
 run 08_compare  R/08_compare.R
+run 09_new_insights R/09_new_insights.R
 echo "Xong. Xem outputs/comparison/COMPARISON.md"

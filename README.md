@@ -7,7 +7,8 @@ Code và dữ liệu gốc của tác giả: https://osf.io/ymd6w
 Thư mục này chứa toàn bộ code để **chạy lại mọi thực nghiệm của bài báo** với cùng cấu hình,
 cùng phiên bản công cụ, và các **bảng so sánh với số liệu in trong bài báo**.
 
-> Kết quả tổng hợp: [`outputs/comparison/COMPARISON.md`](outputs/comparison/COMPARISON.md)
+> **Báo cáo kết quả (Table 1–5, Fig 2–3, phân tích mới N1–N6): [`REPORT.md`](REPORT.md)**
+> Bảng so sánh sinh tự động: [`outputs/comparison/COMPARISON.md`](outputs/comparison/COMPARISON.md)
 
 ---
 
@@ -16,7 +17,7 @@ cùng phiên bản công cụ, và các **bảng so sánh với số liệu in t
 | Mức | Câu hỏi | Đầu vào | Kết quả |
 |---|---|---|---|
 | **Tái lập tính toán** (*computational reproducibility*), cột `reproduced` | Code phân tích của tác giả, chạy trên dữ liệu của tác giả, có cho ra đúng các bảng/hình của bài báo không? | `covid_fairness_results_final.csv` (OSF) | **Khớp 100%** mọi số liệu tái lập được (Table 1–5, Fig 2–3, đặc điểm chung), trừ các lỗi in trong bài báo (mục 5) |
-| **Tái lập toàn bộ pipeline** (*replication*), cột `rerun` | Chạy lại từ đầu (tìm kiếm → tải full text → rtransparent → trích URL → F-UJI) với cùng cấu hình vào 12/2026 thì kết quả ra sao? | Europe PMC, PMC OAI, các repository (trực tuyến) | Xem mục 6 |
+| **Tái lập toàn bộ pipeline** (*replication*), cột `rerun` | Chạy lại từ đầu (tìm kiếm → tải full text → rtransparent → trích URL → F-UJI) với cùng cấu hình vào 12/2026 thì kết quả ra sao? | Europe PMC, PMC OAI, các repository (trực tuyến) | Xem `REPORT.md` |
 
 ## 2. Ánh xạ stage ↔ bài báo ↔ code gốc
 
@@ -31,6 +32,7 @@ cùng phiên bản công cụ, và các **bảng so sánh với số liệu in t
 | 6b | `R/06b_url_diagnostics.R` | (không có trong bài báo) | — | Chẩn đoán vì sao điểm chấm lại khác điểm gốc |
 | 7 | `R/07_analysis.R`, `R/analysis_lib.R` | *Statistical analysis*: Table 1–5, Fig 2–3, S1 | `original_code/covid_fairness_analysis.qmd` | Loại FAIR = 1; ngưỡng mức (0 = incomplete, 1 = initial, tối đa = advanced: F 7, A 3, I 4, R 8); Kruskal–Wallis; `lm(FAIR ~ nhóm + sjr2020 + citedByCount)`; làm tròn kiểu gtsummary |
 | 8 | `R/08_compare.R` | — | — | Sinh bảng so sánh `outputs/comparison/` |
+| 9 | `R/09_new_insights.R` | (không có trong bài báo) | — | Phân tích mới N1–N6 → `outputs/new_insights/` (xem `REPORT.md`, Phần B) |
 
 Mọi tham số nằm trong [`config.R`](config.R), mỗi tham số ghi rõ nguồn (dòng code gốc / mục trong bài báo).
 Số liệu của bài báo được chép tay vào [`paper_values/`](paper_values/) (mỗi file ghi nguồn: Table/Figure/đoạn văn).
@@ -64,6 +66,7 @@ bash   setup/stop_fuji.sh
 Rscript R/06b_url_diagnostics.R
 Rscript R/07_analysis.R
 Rscript R/08_compare.R
+Rscript R/09_new_insights.R
 ```
 
 Dữ liệu đầu vào lấy từ OSF (thư mục `data/` của https://osf.io/ymd6w):
@@ -92,7 +95,8 @@ Dữ liệu đầu vào lấy từ OSF (thư mục `data/` của https://osf.io/
 reproduce/
 ├── config.R               # mọi tham số + nguồn
 ├── run_all.sh
-├── R/                     # 01–08: các stage; analysis_lib.R: hàm phân tích; utils.R
+├── REPORT.md              # BÁO CÁO KẾT QUẢ (Table 1–5, Fig 2–3, phân tích mới)
+├── R/                     # 01–09: các stage; analysis_lib.R: hàm phân tích; utils.R
 ├── setup/                 # cài đặt gói R pin version, F-UJI 2.2.7 (+ patch), start/stop F-UJI
 ├── original_code/         # code gốc của tác giả tải từ OSF (không sửa), kèm PDF phân tích gốc
 ├── paper_values/          # số liệu chép từ bài báo (để so sánh)
@@ -101,7 +105,8 @@ reproduce/
 │   ├── rebuilt_covariates/# Stage 7 với biến phân loại tự dựng lại (Stage 5)
 │   ├── fuji_rerun/        # Stage 7 với điểm F-UJI chấm lại năm 2026
 │   ├── stage1 … stage6b/  # kết quả từng stage của pipeline
-│   └── comparison/        # BẢNG SO SÁNH: COMPARISON.md + các file CSV
+│   ├── comparison/        # BẢNG SO SÁNH: COMPARISON.md + các file CSV
+│   └── new_insights/      # phân tích mới N1–N6 (CSV + figures/)
 ├── cache/                 # dữ liệu trung gian lớn (XML, kết quả EPMC, F-UJI thô)
 └── logs/
 ```
@@ -116,7 +121,7 @@ reproduce/
 | D4 | F-UJI 2.2.7 được vá **2 dòng import** (`setup/patches/fuji-2.2.7-fix-imports.patch`) | Commit `2c04b79` đổi tên module nhưng quên commit file, nên server không khởi động được. Patch chỉ trỏ import về module có sẵn, **không đổi logic chấm điểm** | Không |
 | D5 | Gọi F-UJI REST API trực tiếp bằng `curl` (4 instance song song, giới hạn số request đồng thời theo repository) thay vì gói `rfuji` tuần tự | Gói `rfuji` chỉ là wrapper gửi cùng payload; chạy tuần tự 6.180 URL mất > 2 ngày | Không (cùng request). Giới hạn đồng thời theo repository để tránh rate-limit |
 | D6 | Tài khoản F-UJI: `marvel/wonderwoman` (mặc định của F-UJI) | Code gốc dùng tài khoản cục bộ riêng của tác giả | Không |
-| D7 | Dữ liệu trực tuyến thay đổi sau 2023 (bài COVID-19 mất cờ OA; endpoint PMC OAI đổi địa chỉ; repository đổi giao diện, chặn bot) | Không kiểm soát được | Cột `rerun` khác `paper`: xem mục 6 |
+| D7 | Dữ liệu trực tuyến thay đổi sau 2023 (bài COVID-19 mất cờ OA; endpoint PMC OAI đổi địa chỉ; repository đổi giao diện, chặn bot) | Không kiểm soát được | Cột `rerun` khác `paper`: xem `REPORT.md` |
 | D8 | Stage 4 đo recall theo 2 cách: so khớp chặt (DOI/URL chuẩn hoá) và so khớp theo **mã bản ghi** của repository | Người sàng lọc thường đổi DOI thành URL trang landing; `xml_text()` nối liền các node nên ứng viên hay dính ký tự rác | Chỉ là cách đo; không ảnh hưởng dữ liệu |
 | D9 | Stage 6b (không có trong bài báo) chẩn đoán trên **mẫu phân tầng 40 URL/repository**, gửi tuần tự | Để giải thích sự khác biệt của F-UJI mà không tự gây rate-limit | — |
 | D10 | Trong lần chạy F-UJI, các URL chấm trong khoảng 14:46–14:55 ngày 18/12/2026 bị rate-limit (do chạy song song phiên bản đầu của Stage 6b) nên đã **bị xoá và chấm lại** (`FUJI_REDO_WINDOW`); sau đó giới hạn 2 request đồng thời/repository (Zenodo 4–6, Dryad 3) | Đảm bảo điểm không bị nhiễu bởi chính quá trình chạy lại | Không |
@@ -130,52 +135,33 @@ Tất cả đã được kiểm chứng bằng code gốc và file phân tích g
 3. Bài báo viết p-value của số trích dẫn và SJR "đều > 0,29"; trong mô hình lĩnh vực tạp chí, **p(SJR) = 0,276**.
 4. **Fig 3** (xu hướng theo năm) thực tế được tính trên **toàn bộ 6.180 bài** (gồm 480 bài FAIR = 1), không phải 5.700 bài như phần còn lại của phân tích (giá trị tái lập trên 6.180 bài khớp hình; trên 5.700 bài thì cao hơn ~0,1–0,3).
 5. Điểm tối đa: bài báo ghi FAIR "1–22", R "0–8"; với F-UJI 2.2.7 + metric v0.5, tổng điểm có thể là **FAIR 24, R 10** (R1 = 4). Thực tế trong dữ liệu R1 tối đa chỉ đạt 3 vì ở F-UJI ≤ 2.2.x test `FsF-R1-01MD-3` luôn cho 0 (sửa ở commit `79c3087`). Đây cũng là bằng chứng cho phiên bản F-UJI đã dùng.
+6. **Fig 3, thanh 95% CI** gần như không có độ rộng, trong khi CI 95% chuẩn tính từ chính dữ liệu của tác giả là ±0,03 đến ±0,16. Code vẽ hình không được chia sẻ nên không kiểm tra được (`REPORT.md`, mục A7).
+7. **Accessibility chỉ gồm A1.** Phần Methods viết các thành phần con gồm "A1-A2", nhưng điểm Accessibility thực tế chỉ tính 3 metric của A1. Kiểm chứng bằng mã nguồn F-UJI 2.2.7 và code tác giả:
+   - **A2**: metric `FsF-A2-01M` có định nghĩa trong `metrics_v0.5.yaml` và được chạy (`check_metadata_preservation()`, `fair_object_controller.py` dòng 110), nhưng kết quả không được đưa vào danh sách `results` (dòng 114–129). Phần tổng điểm chỉ tính trên `results`, nên A2 không đóng góp điểm nào. F-UJI trả về `total_metrics = 16`.
+   - **A1.1, A1.2**: bộ metric FAIRsFAIR v0.5 không có metric riêng. Nội dung của A1.1 (giao thức mở) được kiểm tra qua `FsF-A1-02M`/`FsF-A1-03D` nhưng tính vào A1. A1.2 (xác thực/phân quyền) không được đánh giá.
+   - Code tác giả lấy `result$summary$score_earned` (`original_code/fairness_covid.R` dòng 600, 631, 672, 712). Khoá này có đúng 17 mục: FAIR, F, F1–F4, A, A1, I, I1–I3, R, R1, R1.1–R1.3. Table 1 của bài báo vì vậy **không thiếu chỉ số** so với output của công cụ.
+   - Hệ quả là dòng A và dòng A1 trong Table 1 giống hệt nhau. Điểm "FAIR" của F-UJI 2.2.7 không đánh giá A1.2 và A2, nhưng bài báo không nêu đây là hạn chế.
 
-## 6. Kết quả chạy lại pipeline (12/2026)
+## 6. Kết quả
 
-Chạy ngày 18/12/2026. Chi tiết đầy đủ: [`outputs/comparison/COMPARISON.md`](outputs/comparison/COMPARISON.md).
+Toàn bộ kết quả, so sánh và nhận xét nằm trong **[`REPORT.md`](REPORT.md)**, trình bày theo đúng cấu trúc bài báo:
 
-### 6.1 Chọn mẫu và phát hiện chia sẻ dữ liệu (Stage 1–4)
+- **Phần A (tái lập):** mẫu nghiên cứu (Fig 1), Table 1–5, Fig 2, Fig 3, và các nhận định C1–C13. Mỗi bảng/hình có ba cột: bài báo, tái lập trên dữ liệu gốc, chạy lại 12/2026.
+- **Phần B (phân tích mới, `R/09_new_insights.R`):**
+  - N1: hồ sơ chỉ số con theo repository.
+  - N2: xu hướng theo năm, chuẩn hoá theo cơ cấu repository.
+  - N3: lĩnh vực tạp chí so với repository.
+  - N4: DOI so với URL trang landing.
+  - N5: độ ổn định của điểm 2023 → 2026.
+  - N6: khoảng cách tới điểm tối đa.
+- **Phần C:** kết luận.
 
-| Chỉ số | Bài báo (2023) | Chạy lại (12/2026) | Nhận xét |
-|---|---|---|---|
-| Bài COVID-19 trong LitCovid (export 2023-04-15) | 345.332 | **345.332** | Khớp |
-| Bài OA có full text trên Europe PMC | 257.348 (74,5%) | **237.009** (68,6%) | Ít hơn ~20 nghìn: nhiều bài COVID-19 nay không còn cờ OA/license mở (nhiều khả năng nhà xuất bản chỉ mở tạm thời trong đại dịch). 5.907/6.180 bài của paper vẫn còn trong tập OA |
-| Không tải được full text | 7 | 49/3.000 bài mẫu (1,6%); 272/6.180 bài của paper | Endpoint PMC OAI mới trả `cannotDisseminateFormat` cho bài không còn trong OA subset |
-| rtransparent trên 6.180 bài của paper (5.908 còn tải được) | 100% (tiêu chí chọn bài) | **5.907/5.908 (99,98%)** phát hiện chia sẻ dữ liệu ở general-purpose repository | rtransparent/oddpub bản pin cho cùng kết luận |
-| Tỉ lệ chia sẻ dữ liệu | 8,1% | **9,1%** (KTC 95% 8,1–10,2; mẫu 2.948 bài) | Tương đương |
-| … trong đó ở general-purpose repository | 38,4% | **40,1%** (KTC 95% 34,5–46,1) | Tương đương |
-| Recall trích URL tự động (URL cuối cùng nằm trong danh sách ứng viên) | — | 88,0% (so khớp chặt); **97,0%** (theo mã bản ghi) | Bước tự động gần như luôn tìm được URL mà người sàng lọc chọn |
+Tóm tắt:
 
-### 6.2 Đánh giá FAIR bằng F-UJI 2.2.7 (Stage 6–7)
-
-6.173/6.180 URL được chấm thành công; 7 URL (Dataverse ngoài Harvard) làm F-UJI 2.2.7 báo lỗi 500.
-
-| Chỉ số | Bài báo | Chạy lại |
-|---|---|---|
-| URL có FAIR = 1 (bị loại) | 480 | **2.038** |
-| URL đưa vào phân tích | 5.700 | **4.135** |
-| Điểm FAIR, mean (SD) [min–max] | 9,4 (4,88) [1,5–19] | 9,2 (4,13) [1,5–19] |
-| Kruskal–Wallis theo repository / lĩnh vực / loại bài | p < 0,001 / p < 0,001 / p = 0,15 | p < 0,001 / p < 0,001 / p = 0,36 |
-| R² mô hình repository / lĩnh vực / loại bài / đầy đủ | 0,809 / 0,014 (đúng: 0,016) / 0,002 / 0,812 | 0,622 / 0,013 / 0,003 / 0,624 |
-
-So sánh **từng URL** (điểm 2023 so với điểm 2026, trên tất cả 6.173 URL): chỉ 12,4% URL có điểm giống hệt, Spearman ρ = 0,38. Mức độ khác nhau phụ thuộc mạnh vào repository:
-
-| Repository | n | FAIR 2023 | FAIR 2026 | Nguyên nhân (Stage 6b, mẫu 40 URL/repository) |
-|---|---|---|---|---|
-| Zenodo | 904 | 13,7 | 12,9 | Truy cập được, 95% trang có metadata nhúng → ổn định |
-| Mendeley Data | 355 | 13,7 | 12,4 | Truy cập được, 97,5% có metadata nhúng → ổn định |
-| Dryad | 142 | 13,5 | 12,1 | 85% trang trả về challenge chặn bot, nhưng F-UJI vẫn lấy được metadata DataCite qua DOI |
-| GitHub | 2.193 | 4,4 | 6,3 | +2 điểm ở gần như mọi URL: F-UJI 2.2.7 nay nhận ra `object_type = SoftwareSourceCode` (R1-01MD) và namespace Dublin Core (R1.3-01M). Năm 2023 cả hai test này đều = 0, do markup của GitHub thay đổi hoặc tác giả dùng bản F-UJI khác 2.2.7 (không phân biệt được) |
-| OSF | 1.520 | 6,5 | 1,8 | Trang OSF nay là ứng dụng render phía client: 0% có metadata nhúng, không hỗ trợ content negotiation → 91% bị FAIR = 1 |
-| figshare | 761 | 14,2 | 5,4 | 100% trả về trang challenge chặn bot (HTTP 202) → 50% bị FAIR = 1 |
-| Harvard Dataverse | 259 | 14,9 | 4,9 | 92,5% trả về trang challenge chặn bot → 43% bị FAIR = 1 |
-
-### 6.3 Kết luận về khả năng tái lập
-
-1. **Tái lập tính toán: đạt hoàn toàn.** Từ dữ liệu và code của tác giả, mọi bảng/hình đều khớp đến chữ số cuối cùng được in. Các khác biệt duy nhất là lỗi in/không nhất quán trong bài báo (mục 5).
-2. **Các bước dựa trên văn bản (Stage 1–5): tái lập tốt.** Tỉ lệ chia sẻ dữ liệu (≈ 8–9%) và tỉ lệ dùng general-purpose repository (≈ 40%) nằm trong sai số mẫu; rtransparent bản pin nhận diện lại 99,98% bài; biến phân loại khớp 100%.
-3. **Điểm FAIR tự động (Stage 6): không tái lập được ở mức từng URL** sau 3,5 năm, dù dùng đúng phiên bản F-UJI và cùng cấu hình. Nguyên nhân chính nằm ở hạ tầng web chứ không ở công cụ: cơ chế chặn bot (figshare, Harvard Dataverse), giao diện render phía client (OSF), và thay đổi markup (GitHub). Các kết luận định tính vẫn đứng vững: repository là yếu tố quyết định điểm FAIR (R² 0,62–0,81), lĩnh vực tạp chí và loại bài báo giải thích rất ít (R² ≤ 0,02). Tuy nhiên **thứ hạng các repository thay đổi** (2023: Harvard Dataverse > figshare > Mendeley…; 2026: Zenodo > Mendeley > Dryad…), nên kết luận "repository nào FAIR hơn" chỉ đúng tại thời điểm đánh giá.
+1. **Tái lập tính toán đạt 100%.** Mọi khác biệt là lỗi in của bài báo (mục 5).
+2. **Stage 1–5 tái lập tốt.** Tỉ lệ chia sẻ dữ liệu 9,1% so với 8,1%; general-purpose repository 40,1% so với 38,4%.
+3. **Điểm F-UJI không tái lập được ở mức từng URL** (12,4% giữ nguyên điểm; Spearman 0,38). Kết luận "repository là yếu tố quyết định" vẫn đúng (R² 0,81 → 0,62), nhưng thứ hạng repository đổi hoàn toàn.
+4. **Phát hiện mới:** URL ghi bằng DOI gần như không bao giờ mất điểm (0,1%), còn URL trang landing mất 61% (N4). Khoảng 90% khác biệt giữa các lĩnh vực tạp chí là do repository (N3).
 
 ## 7. Môi trường
 
@@ -184,7 +170,7 @@ So sánh **từng URL** (điểm 2023 so với điểm 2026, trên tất cả 6.
 - F-UJI 2.2.7 (`.tools/fuji`, commit `2c04b79` + patch), Python 3.9 conda env (`.envs/fuji`);
   phiên bản pip đầy đủ: `logs/fuji_pip_freeze.txt`. `server.ini` mặc định: metric v0.5,
   `debug_mode = true` (danh mục license/metadata standard lấy từ snapshot cục bộ của commit).
-- Một đánh giá F-UJI mẫu đầy đủ (GitHub) để minh hoạ mục 6.2: `outputs/stage6b/example_fuji_github_eval.json`.
+- Một đánh giá F-UJI mẫu đầy đủ (GitHub) để minh hoạ nguyên nhân GitHub tăng điểm (`REPORT.md`, mục A4): `outputs/stage6b/example_fuji_github_eval.json`.
 
 ### Lưu ý khi chạy trên macOS có đồng bộ iCloud
 
